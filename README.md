@@ -20,7 +20,7 @@ THEMES.md, розділ 15 «Створено з любов'ю».
 «Друк» — у шапці; фон наклейки зі свого зображення (рухається, масштабується, повертається) або
 готова сцена з місцями під коди; малюнок пальцем. Постійні релізи: `qraft-vX.Y.Z` на сторінці релізів.
 
-**Завантажити найновішу збірку:** https://github.com/install-pixel/install-pixell/releases/download/qrcodes-latest/Glyph.apk
+**Завантажити найновішу збірку:** https://github.com/install-pixel/glyph/releases/download/qrcodes-latest/Glyph.apk
 
 ## Екрани
 

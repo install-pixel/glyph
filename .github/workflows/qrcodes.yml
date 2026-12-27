@@ -2,9 +2,7 @@ name: Glyph APK
 
 on:
   push:
-    paths:
-      - 'qrcodes/**'
-      - '.github/workflows/qrcodes.yml'
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -17,9 +15,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: qrcodes
 
     steps:
       - uses: actions/checkout@v4
@@ -80,9 +75,9 @@ jobs:
         with:
           name: qrcodes-apk
           path: |
-            qrcodes/${{ env.APK }}
-            qrcodes/app/build/reports/lint-results-debug.html
-            qrcodes/app/schemas/**
+            ${{ env.APK }}
+            app/build/reports/lint-results-debug.html
+            app/schemas/**
 
       - name: Remove previous test release
         env:
@@ -108,11 +103,11 @@ jobs:
             Коміт: ${{ github.sha }}
             Постійне посилання: https://github.com/${{ github.repository }}/releases/download/qrcodes-latest/Glyph.apk
           files: |
-            qrcodes/${{ env.APK }}
-            qrcodes/Glyph.apk
-            qrcodes/EdgeGlyph.apk
-            qrcodes/QRaft.apk
-            qrcodes/QrCodes.apk
+            ${{ env.APK }}
+            Glyph.apk
+            EdgeGlyph.apk
+            QRaft.apk
+            QrCodes.apk
 
       - name: Make sure the test release is published
         env:
@@ -133,6 +128,6 @@ jobs:
           prerelease: false
           make_latest: false
           body: |
-            Glyph ${{ env.VERSION }} — робоча версія. Що вміє — у qrcodes/README.md.
+            Glyph ${{ env.VERSION }} — робоча версія. Що вміє — у README.md.
             Коміт: ${{ github.sha }}
-          files: qrcodes/${{ env.APK }}
+          files: ${{ env.APK }}

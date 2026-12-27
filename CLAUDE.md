@@ -1,5 +1,7 @@
 # Glyph (раніше EdgeGlyph, QRaft) — правила для роботи в будь-якому чаті
 
+> **З 27.12.2026 код живе в `install-pixel/glyph`, гілка `main`, проєкт у корені** (колишня тека `qrcodes/`, колишня гілка `ccr-282b0169-7mo28f` в `install-pixell`). Старі шляхи й гілки нижче читати з цією поправкою.
+
 - Окрема програма з набору Black Glass (лаунчер — гілка `ccr-22eab90a-2m7zo1`, папка `blacklaunch`). Згодом частини
   зведемо в одну велику програму, але кожна має жити й окремо.
 - Спілкування з користувачем — українською.
@@ -32,7 +34,7 @@
 ## Стан (грудень 2026, версія 1.49.1, versionCode 142)
 
 **Як випускати:** підняти versionCode/versionName в `app/build.gradle.kts` → рядок «**Версія X**» у `README.md` →
-коміт (без ідентифікаторів моделі) → `git push origin ccr-282b0169-7mo28f` → CI (`gh api "repos/install-pixel/install-pixell/actions/runs?head_sha=SHA"`).
+коміт (без ідентифікаторів моделі) → `git push origin ccr-282b0169-7mo28f` → CI (`gh api "repos/install-pixel/glyph/actions/runs?head_sha=SHA"`).
 APK: `releases/download/qrcodes-latest/Glyph.apk` (старі `EdgeGlyph.apk`, `QRaft.apk`, `QrCodes.apk` теж працюють).
 Якщо CI падає на завантаженні плагіна (ksp «not found») — це збій мережі GitHub: `rerun-failed-jobs`, код не чіпати.
 Перед релізом: `./gradlew testDebugUnitTest -Pscreens lintDebug` (≈1,5 хв, 77+ тестів) і подивитись знімки.
